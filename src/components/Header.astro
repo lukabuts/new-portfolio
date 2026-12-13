@@ -1,100 +1,99 @@
 ---
-import { nav, site } from "../data/site";
-const currentPath = new URL(Astro.request.url).pathname;
-
-const isActive = (href: string) => {
-  if (href === "/") return currentPath === "/";
-  return currentPath.startsWith(href);
-};
+import { nav, person, ui } from "../data/profile";
 ---
 
-<header class="sticky top-0 z-50 border-b border-border bg-bg/80 backdrop-blur-md">
-  <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-    <a href="/" class="group flex items-center gap-2 font-mono text-sm">
-      <span class="flex h-7 w-7 items-center justify-center rounded-md border border-border bg-surface text-cyan transition-colors group-hover:border-cyan">
-        &gt;_
-      </span>
-      <span class="text-text">luka<span class="text-muted">@</span><span class="text-cyan">portfolio</span></span>
-      <span class="cursor"></span>
+<header class="sticky top-0 z-50 border-b border-border bg-bg">
+  <div class="container-page flex h-16 items-center justify-between gap-4">
+    <a href="/" class="tap-link text-[0.9375rem] font-semibold tracking-tight text-text">
+      {person.name}
     </a>
 
-    <nav class="hidden items-center gap-1 font-mono text-sm md:flex">
-      {
-        nav.map((item) => (
-          <a
-            href={item.href}
-            class={`rounded-md px-3 py-1.5 transition-colors ${
-              isActive(item.href)
-                ? "text-cyan bg-surface"
-                : "text-muted hover:text-text hover:bg-surface"
-            }`}
-            aria-current={isActive(item.href) ? "page" : undefined}
-          >
-            {item.label}
+    <nav aria-label="Primary" class="hidden md:block">
+      <ul class="flex items-center gap-1">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={`/#${item.id}`}
+                class="tap-link rounded-md px-3 text-sm text-muted transition-colors hover:text-text"
+              >
+                {item.nav}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href="/resume/" class="tap-link rounded-md px-3 text-sm text-muted transition-colors hover:text-text">
+            {ui.resumeLink}
           </a>
-        ))
-      }
+        </li>
+      </ul>
     </nav>
 
-    <div class="hidden items-center gap-3 md:flex">
-      <a href="/luka_butskhrikidze_resume.pdf" target="_blank" rel="noreferrer" class="btn-ghost">
-        view_resume()
-      </a>
+    <div class="flex items-center gap-1">
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle flex h-11 w-11 items-center justify-center rounded-md text-muted transition-colors hover:text-text"
+        aria-label={ui.themeToggle}
+      >
+        <svg class="icon-moon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+        </svg>
+        <svg class="icon-sun h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+      </button>
 
-      <a href="/contact/" class="btn-ghost">
-        say_hello()
-      </a>
-    </div>
-
-    <button
-      id="menu-toggle"
-      class="flex items-center justify-center rounded-md border border-border p-2 font-mono text-cyan md:hidden"
-      aria-expanded="false"
-      aria-controls="mobile-nav"
-      aria-label="Toggle navigation menu"
-    >
-      <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
-      </svg>
-      <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
-    </button>
-  </div>
-
-  <nav id="mobile-nav" class="hidden absolute w-full z-50 flex-col border-t border-border bg-surface px-6 py-4 font-mono text-sm md:hidden">
-    {
-      nav.map((item) => (
-        <a
-          href={item.href}
-          class={`block rounded-md px-3 py-2 transition-colors ${
-            isActive(item.href) ? "text-cyan" : "text-muted hover:text-text"
-          }`}
-          aria-current={isActive(item.href) ? "page" : undefined}
+      <details class="mobile-menu relative md:hidden">
+        <summary class="flex h-11 items-center rounded-md px-3 text-sm font-medium text-text">
+          {ui.menu}
+        </summary>
+        <nav
+          aria-label="Mobile"
+          class="absolute right-0 mt-2 w-56 rounded-lg border border-border bg-surface p-2 shadow-lg"
         >
-          {item.label}
-        </a>
-      ))
-    }
-    <a href="/luka_butskhrikidze_resume.pdf" target="_blank" rel="noreferrer" class="mt-2 block rounded-md border border-border px-3 py-2 text-text">view_resume()</a>
-    <a href="/contact/" class="mt-2 block rounded-md border border-border px-3 py-2 text-text">say_hello()</a>
-  </nav>
+          <ul>
+            {
+              nav.map((item) => (
+                <li>
+                  <a href={`/#${item.id}`} class="flex min-h-11 items-center rounded-md px-3 text-[0.9375rem] text-text hover:bg-surface-2">
+                    {item.nav}
+                  </a>
+                </li>
+              ))
+            }
+            <li>
+              <a href="/resume/" class="flex min-h-11 items-center rounded-md px-3 text-[0.9375rem] text-text hover:bg-surface-2">
+                {ui.resumeLink}
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
 </header>
 
-<script>
-  const toggle = document.getElementById("menu-toggle");
-  const mobileNav = document.getElementById("mobile-nav");
-  const iconOpen = document.getElementById("icon-open");
-  const iconClose = document.getElementById("icon-close");
-
-  toggle?.addEventListener("click", () => {
-    const isHidden = mobileNav?.classList.toggle("hidden");
-    mobileNav?.classList.toggle("flex");
-    iconOpen?.classList.toggle("hidden");
-    iconClose?.classList.toggle("hidden");
-    toggle.setAttribute("aria-expanded", String(!isHidden));
-  });
+<script is:inline>
+  (function () {
+    var toggle = document.getElementById("theme-toggle");
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var root = document.documentElement;
+        var next = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem("theme", next);
+        } catch (e) {}
+      });
+    }
+    var menu = document.querySelector(".mobile-menu");
+    if (menu) {
+      menu.addEventListener("click", function (e) {
+        if (e.target instanceof HTMLAnchorElement) menu.removeAttribute("open");
+      });
+    }
+  })();
 </script>
