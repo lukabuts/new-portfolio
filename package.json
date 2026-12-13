@@ -10,7 +10,6 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "assets": "node scripts/generate-assets.mjs",
     "astro": "astro"
   },
   "dependencies": {

@@ -3,16 +3,17 @@ import Layout from "../../layouts/Layout.astro";
 import SectionEyebrow from "../../components/SectionEyebrow.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
 import { projects, categories } from "../../data/projects";
+import { infrastructure } from "../../data/site";
 
 const filters = ["All", ...categories];
 ---
 
-<Layout title="Projects" description="A selection of full-stack, frontend, and AI projects by Luka Butskhrikidze.">
+<Layout title="Projects" description="AI platforms on Google Cloud, full-stack web apps, and frontend projects by Luka Butskhrikidze.">
   <section class="mx-auto max-w-6xl px-6 pt-16 pb-20 sm:pt-24">
     <SectionEyebrow
       path="~/projects"
-      title="Things I've built"
-      description={`${projects.length} projects spanning full-stack apps, frontend builds, and conversational AI experiments - self-hosted, client work, and personal projects.`}
+      title="Projects"
+      description={`${projects.length} projects across AI and Google Cloud, full-stack web apps, and frontend builds.`}
     />
 
     <div class="mb-8 flex flex-wrap gap-2" id="filter-bar">
@@ -43,8 +44,35 @@ const filters = ["All", ...categories];
     </div>
 
     <p id="empty-state" class="hidden py-16 text-center font-mono text-sm text-muted">
-      // no projects tagged "<span id="empty-filter"></span>" yet - check back soon.
+      // no projects tagged "<span id="empty-filter"></span>" yet.
     </p>
+
+    <!-- Self-hosted infrastructure -->
+    <div class="win mt-12">
+      <div class="win-bar justify-between">
+        <div class="flex items-center gap-2">
+          <span class="win-dot bg-[#f47272]"></span>
+          <span class="win-dot bg-amber"></span>
+          <span class="win-dot bg-cyan"></span>
+        </div>
+        <span>{infrastructure.path}</span>
+      </div>
+      <div class="p-6 sm:p-8">
+        <h2 class="font-display text-xl font-semibold text-text">{infrastructure.title}</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted sm:text-base">{infrastructure.intro}</p>
+        <ul class="mt-4 space-y-2">
+          {infrastructure.items.map((item) => (
+            <li class="flex gap-2 text-sm leading-relaxed text-muted sm:text-base">
+              <span class="mt-0.5 text-cyan" aria-hidden="true">▸</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-5 flex flex-wrap gap-2">
+          {infrastructure.stack.map((tech) => <span class="tag">{tech}</span>)}
+        </div>
+      </div>
+    </div>
   </section>
 </Layout>
 

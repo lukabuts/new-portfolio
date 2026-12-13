@@ -1,46 +1,44 @@
 import type { APIRoute } from "astro";
-import {
-  person,
-  summary,
-  experience,
-  experienceLabel,
-  featuredProjects,
-  aiTooling,
-  certification,
-  formatDate,
-} from "../data/profile";
+import { site, aiTooling, certification } from "../data/site";
+import { experience } from "../data/experience";
+import { projects } from "../data/projects";
 
 export const GET: APIRoute = () => {
   const lines = [
-    `# ${person.name}`,
+    `# ${site.name}`,
     "",
-    `> ${summary}`,
+    `> ${site.summary}`,
     "",
-    `${person.role}, based in ${person.location}.`,
+    `${site.role}, based in ${site.location}.`,
     "",
     "## Current work",
     ...experience
       .filter((e) => !e.end)
-      .map((e) => `- ${e.role}, ${experienceLabel(e)}, since ${formatDate(e.start)}`),
+      .map((e) => `- ${e.title}, ${e.company}${e.meta ? `, ${e.meta}` : ""} (${e.period})`),
     "",
     "## Selected work",
-    ...featuredProjects.map((p) => `- ${p.title}: ${p.problem} Stack: ${p.stack.join(", ")}.`),
+    ...projects
+      .filter((p) => p.featured)
+      .map((p) => `- ${p.title}: ${p.problem ?? p.description} Stack: ${p.skills.join(", ")}.`),
     "",
     "## AI tools",
     ...aiTooling.items.map((i) => `- ${i.label}: ${i.text}`),
     "",
     "## Certification",
-    `- ${certification.fullName}, issued ${formatDate(certification.issued)}, expires ${formatDate(certification.expires)}`,
+    `- ${certification.fullName}, issued ${certification.issuedLabel}, expires ${certification.expiresLabel}`,
     "",
     "## Pages",
-    `- [Home](${person.url}/): projects, experience, skills, and contact`,
-    `- [Resume](${person.url}/resume/): full resume as plain text`,
-    `- [Resume PDF](${person.url}${person.resumePdf})`,
+    `- [Home](${site.website}/)`,
+    `- [Projects](${site.website}/projects/)`,
+    `- [Experience](${site.website}/experience/)`,
+    `- [About](${site.website}/about/)`,
+    `- [Contact](${site.website}/contact/)`,
+    `- [Resume PDF](${site.website}${site.resumePdf})`,
     "",
     "## Contact",
-    `- Email: ${person.email}`,
-    `- LinkedIn: ${person.linkedin}`,
-    `- GitHub: ${person.github}`,
+    `- Email: ${site.email}`,
+    `- LinkedIn: ${site.linkedin}`,
+    `- GitHub: ${site.github}`,
     "",
   ];
   return new Response(lines.join("\n"), {
