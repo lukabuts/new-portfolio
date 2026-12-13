@@ -2,15 +2,14 @@
 import Layout from "../../layouts/Layout.astro";
 import SectionEyebrow from "../../components/SectionEyebrow.astro";
 import { site } from "../../data/site";
-import resume from "../../../src/assets/luka_butskhrikidze_resume.pdf";
 ---
 
 <Layout title="Contact" description="Get in touch with Luka Butskhrikidze.">
   <section class="mx-auto max-w-6xl px-6 pt-16 pb-24 sm:pt-24">
     <SectionEyebrow
       path="~/contact"
-      title="Let's build something"
-      description="Open to full-stack projects, AI/chatbot work, or just a chat about either. Pick whatever's easiest for you."
+      title="Get in touch"
+      description="Reach out about AI engineering on Google Cloud, chatbots and agents, or full-stack web development."
     />
 
     <div class="grid gap-8 lg:grid-cols-[1fr_1.3fr]">
@@ -27,10 +26,6 @@ import resume from "../../../src/assets/luka_butskhrikidze_resume.pdf";
             <a href={`mailto:${site.email}`} class="text-cyan transition-colors hover:text-text">{site.email}</a>
           </div>
           <div>
-            <p class="text-violet">phone</p>
-            <a href={`tel:${site.phone}`} class="text-text transition-colors hover:text-cyan">{site.phone}</a>
-          </div>
-          <div>
             <p class="text-violet">location</p>
             <p class="text-text">{site.location}</p>
           </div>
@@ -45,7 +40,8 @@ import resume from "../../../src/assets/luka_butskhrikidze_resume.pdf";
           <div>
             <p class="text-violet">resume</p>
             <div class="flex flex-wrap gap-3">
-              <a href="/luka_butskhrikidze_resume.pdf" target="_blank" rel="noreferrer" class="text-text transition-colors hover:text-cyan">view_pdf()</a>
+              <a href={site.resumePdf} target="_blank" rel="noreferrer" class="text-text transition-colors hover:text-cyan">view_pdf()</a>
+              <a href={site.resumePdf} download={site.resumeDownloadName} class="text-cyan transition-colors hover:text-text">download_pdf()</a>
             </div>
           </div>
           <div class="border-t border-border pt-4 text-muted">

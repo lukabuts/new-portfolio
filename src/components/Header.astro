@@ -37,12 +37,8 @@ const isActive = (href: string) => {
     </nav>
 
     <div class="hidden items-center gap-3 md:flex">
-      <a href="/luka_butskhrikidze_resume.pdf" target="_blank" rel="noreferrer" class="btn-ghost">
+      <a href={site.resumePdf} target="_blank" rel="noreferrer" class="btn-ghost">
         view_resume()
-      </a>
-
-      <a href="/contact/" class="btn-ghost">
-        say_hello()
       </a>
     </div>
 
@@ -79,8 +75,7 @@ const isActive = (href: string) => {
         </a>
       ))
     }
-    <a href="/luka_butskhrikidze_resume.pdf" target="_blank" rel="noreferrer" class="mt-2 block rounded-md border border-border px-3 py-2 text-text">view_resume()</a>
-    <a href="/contact/" class="mt-2 block rounded-md border border-border px-3 py-2 text-text">say_hello()</a>
+    <a href={site.resumePdf} target="_blank" rel="noreferrer" class="mt-2 block rounded-md border border-border px-3 py-2 text-text">view_resume()</a>
   </nav>
 </header>
 
