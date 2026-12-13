@@ -98,6 +98,12 @@ export const ui = {
   notFoundLink: "Go to the home page",
   resumeTitle: "Resume",
   resumeIntro: "Plain text version of my resume. The PDF has the same content.",
+  resumeSummary: "Summary",
+  resumeExperience: "Experience",
+  resumeProjects: "Projects",
+  resumeSkills: "Skills",
+  resumeCertifications: "Certifications",
+  resumeLanguages: "Languages",
   backHome: "Back to the home page",
 };
 
@@ -262,11 +268,14 @@ export interface MoreProject {
   links?: ProjectLink;
   /** Hidden entries are kept for reference and are not rendered. */
   hidden?: boolean;
+  /** Also listed on the resume page and PDF. */
+  onResume?: boolean;
 }
 
 export const moreProjects: MoreProject[] = [
   {
     title: "Task Manager App",
+    onResume: true,
     description:
       "Multilingual task manager (Georgian and English) with dark mode and profile images. Self-hosted on a Raspberry Pi behind Nginx and a Cloudflare Tunnel.",
     stack: ["Laravel", "Inertia.js", "React", "MySQL"],
@@ -277,6 +286,7 @@ export const moreProjects: MoreProject[] = [
   },
   {
     title: "Minecraft Villager Trade Tracker",
+    onResume: true,
     // TODO(Luka): restored from git history of this repo. Confirm the title and that it is still live.
     description: "Tracks Minecraft villager trades, with a UI styled after the game. Used by 100+ active users.",
     stack: ["TypeScript", "HTML", "CSS", "LocalStorage"],
@@ -287,6 +297,7 @@ export const moreProjects: MoreProject[] = [
   },
   {
     title: "Product Store",
+    onResume: true,
     // TODO(Luka): this is the e-commerce platform from the resume. Confirm, and add the backend repo
     // (https://github.com/lukabuts/scandiweb-test-task-backend exists) if it should be linked.
     description:
