@@ -75,6 +75,11 @@ export const ui = {
   roleLabel: "Role",
   present: "Present",
   infrastructureTitle: "Self-hosted infrastructure",
+  languagesLabel: "Languages",
+  issuedLabel: "Issued",
+  expiresLabel: "Expires",
+  credentialIdLabel: "Credential ID",
+  verifyLabel: "Verify credential",
   contactIntro:
     "Use the form or write to me directly. The form opens your email app with the message filled in.",
   contactEmailLabel: "Email",

@@ -1,65 +1,73 @@
 ---
-import type { Project } from "../data/projects";
+import type { FeaturedProject } from "../data/profile";
+import { ui } from "../data/profile";
 
 interface Props {
-  project: Project;
+  project: FeaturedProject;
 }
 
-const { project } = Astro.props as Props;
+const { project } = Astro.props;
+const slug = project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 ---
 
-<article class="win group flex h-full flex-col transition-colors hover:border-cyan/50">
-  <div class="win-bar justify-between">
-    <div class="flex items-center gap-2">
-      <span class="win-dot bg-[#f47272]"></span>
-      <span class="win-dot bg-amber"></span>
-      <span class="win-dot bg-cyan"></span>
-    </div>
-    <span class="truncate">~/projects/{project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}</span>
-  </div>
-
-  <div class="flex flex-1 flex-col p-5">
+<article
+  aria-labelledby={`project-${slug}`}
+  class="flex h-full flex-col rounded-xl border border-border bg-surface p-6 sm:p-8"
+>
+  <header>
     <div class="flex flex-wrap items-center gap-2">
-      {project.categories.map((cat) => (
-        <span class="tag border-cyan/30 text-cyan">{cat}</span>
-      ))}
+      {project.privateNote && <span class="badge">{ui.privateLabel}</span>}
+      {project.status === "in-progress" && <span class="badge">{ui.inProgressLabel}</span>}
     </div>
+    <h3 id={`project-${slug}`} class="mt-4 text-xl font-semibold text-text">{project.title}</h3>
+    <p class="mt-1 text-sm text-muted">{project.role}</p>
+  </header>
 
-    <h3 class="mt-3 font-display text-lg font-semibold text-text">{project.title}</h3>
-    <p class="mt-1 font-mono text-xs text-muted">{project.role}</p>
-
-    <p class="mt-3 flex-1 text-sm leading-relaxed text-muted">{project.description}</p>
-
-    <div class="mt-4 flex flex-wrap gap-2">
-      {project.skills.slice(0, 5).map((skill) => (
-        <span class="tag">{skill}</span>
-      ))}
-      {project.skills.length > 5 && (
-        <span class="tag">+{project.skills.length - 5}</span>
-      )}
+  <dl class="mt-6 flex-1 space-y-5 text-[0.9375rem] leading-relaxed">
+    <div>
+      <dt class="eyebrow">{ui.problemLabel}</dt>
+      <dd class="mt-1.5 text-text">{project.problem}</dd>
     </div>
-
-    <div class="mt-5 flex items-center gap-4 font-mono text-sm">
-      {project.liveDemoUrl && (
-        <a
-          href={project.liveDemoUrl}
-          target="_blank"
-          rel="noreferrer"
-          class="inline-flex items-center gap-1.5 text-cyan transition-colors hover:text-text"
-        >
-          ./live <span aria-hidden="true">→</span>
-        </a>
-      )}
-      {project.githubUrl && (
-        <a
-          href={project.githubUrl}
-          target="_blank"
-          rel="noreferrer"
-          class="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-text"
-        >
-          ./source <span aria-hidden="true">→</span>
-        </a>
-      )}
+    <div>
+      <dt class="eyebrow">{ui.builtLabel}</dt>
+      <dd class="mt-1.5">
+        <ul class="list-disc space-y-1.5 pl-5 text-muted marker:text-border-strong">
+          {project.built.map((item) => <li>{item}</li>)}
+        </ul>
+      </dd>
     </div>
-  </div>
+    <div>
+      <dt class="sr-only">{ui.stackLabel}</dt>
+      <dd>
+        <ul class="flex flex-wrap gap-2">
+          {project.stack.map((s) => <li class="tag">{s}</li>)}
+        </ul>
+      </dd>
+    </div>
+  </dl>
+
+  <footer class="mt-6 border-t border-border pt-4 text-sm">
+    {
+      project.privateNote ? (
+        <p class="flex min-h-11 items-center text-muted">{project.privateNote}</p>
+      ) : (
+        <ul class="flex flex-wrap gap-x-6">
+          {project.links?.live && (
+            <li>
+              <a class="tap-link link font-medium" href={project.links.live} rel="noopener" aria-label={`${project.title}: ${ui.liveLabel}`}>
+                {ui.liveLabel}
+              </a>
+            </li>
+          )}
+          {project.links?.source && (
+            <li>
+              <a class="tap-link link font-medium" href={project.links.source} rel="noopener" aria-label={`${project.title}: ${ui.sourceLabel}`}>
+                {ui.sourceLabel}
+              </a>
+            </li>
+          )}
+        </ul>
+      )
+    }
+  </footer>
 </article>
