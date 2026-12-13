@@ -3,7 +3,7 @@ export const site = {
   role: "Cloud & AI Engineer and Full Stack Developer",
   shortRole: "Cloud & AI Engineer",
   location: "Tbilisi, Georgia",
-  email: "butskhrikidzeluka0@gmail.com",
+  email: "luka@lukabuts.site",
   github: "https://github.com/lukabuts",
   linkedin: "https://linkedin.com/in/luka-butskhrikidze",
   website: "https://lukabuts.site",
